@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тесты по материаловедению</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container" id="app">
+
+  <!-- ========== ГЛАВНАЯ ========== -->
+  <div id="mainPage" class="main-page">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="28" width="76" height="44" rx="12" fill="#cfb8a8" />
+        <circle cx="36" cy="50" r="11" fill="#2e3b4e" />
+        <circle cx="64" cy="50" r="11" fill="#2e3b4e" />
+        <path d="M40 66 L60 66 L55 74 L45 74 Z" fill="#2e3b4e" opacity="0.6" />
+        <rect x="44" y="14" width="12" height="16" rx="4" fill="#b8a392" />
+      </svg>
+    </div>
+    <h1>📚 Материаловедение</h1>
+    <p class="main-subtitle">Выберите тест для проверки знаний</p>
+
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:24px;">
+      <button class="btn-history" id="historyMainBtn">📊 Вся история</button>
+      <button class="btn-clear-all" id="clearAllHistoryBtn">🗑 Очистить всю историю</button>
+    </div>
+
+    <div class="tests-grid" id="testsGrid">
+      <!-- Карточки тестов будут добавлены JS -->
+    </div>
+  </div>
+
+  <!-- ========== ТЕСТ ========== -->
+  <div id="testPanel" class="test-panel" style="display:none;">
+    <div class="test-header">
+      <button class="btn-back" id="backBtn">← На главную</button>
+      <span class="test-title" id="testTitle">Тест</span>
+    </div>
+
+    <div class="quiz-header">
+      <span class="question-counter" id="qCounter">1 / 80</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="question-text" id="qText">Загрузка вопроса...</div>
+
+    <div id="imageContainer" class="question-image" style="display:none;">
+      <img id="questionImg" src="" alt="Иллюстрация">
+    </div>
+
+    <div class="options-grid" id="optionsContainer"></div>
+
+    <div class="nav-row">
+      <div class="nav-left">
+        <button class="btn-small" id="prevBtn">◀ Назад</button>
+      </div>
+      <div class="nav-right">
+        <button class="btn-small btn-accent" id="nextBtn">Далее ▶</button>
+        <button class="btn-small btn-finish" id="finishBtn" style="display:none;">📊 Завершить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== РЕЗУЛЬТАТ ========== -->
+  <div id="resultPanel" class="result-panel" style="display:none;">
+    <button class="btn-back" id="resultBackBtn">← На главную</button>
+    <h2>📊 Результат</h2>
+    <div class="result-stats">
+      <div class="stat-row">
+        <span class="stat-correct">✅ Правильно: <strong id="correctCount">0</strong></span>
+        <span class="stat-wrong">❌ Неправильно: <strong id="wrongCount">0</strong></span>
+        <span class="stat-percent">🎯 Процент: <strong id="percentScore">0%</strong></span>
+      </div>
+    </div>
+
+    <div style="margin: 10px 0 18px;">
+      <button class="btn-primary" id="retryBtn" style="padding:14px 44px; font-size:1.1rem;">🔄 Пройти заново</button>
+    </div>
+
+    <div class="history-box" id="historyBox">
+      <div class="history-title">📜 История попыток</div>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="flex-row">
+      <button class="btn-small btn-danger" id="clearHistoryBtn">🗑 Очистить историю этого теста</button>
+    </div>
+    <div class="footnote">💾 Данные сохраняются в cookies</div>
+  </div>
+</div>
+
+<!-- ========== МОДАЛЬНОЕ ОКНО ИСТОРИИ ========== -->
+<div id="historyModal" class="modal-overlay" style="display:none;">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h2 class="modal-title">📊 Вся история прохождения тестов</h2>
+      <button class="modal-close" id="historyModalClose">✕</button>
+    </div>
+    <div class="modal-body" id="historyModalBody">
+      <!-- История будет вставлена JS -->
+    </div>
+    <div class="modal-footer">
+      <button class="btn-small" id="historyModalCloseBtn">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
